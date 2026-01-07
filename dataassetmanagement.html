@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Asset Management Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f1f5f9;
+            color: #ef4444;
+        }
+
+        .stat-card {
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Custom progress bar styles */
+        .progress-bg {
+            height: 4px;
+            width: 100%;
+            background-color: #f1f5f9;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+
+<body class="text-slate-700">
+
+    <div class="flex min-h-screen">
+        <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-slate-200 sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center text-white">
+                    <i class="fas fa-database text-xs"></i>
+                </div>
+                <h1 class="font-bold text-sm leading-tight">Data Asset<br><span
+                        class="text-slate-500 font-medium">Management</span></h1>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-red-600 bg-red-50 font-medium text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-home"></i> Dashboard</div>
+                    <i class="fas fa-chevron-down text-[10px]"></i>
+                </a>
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-desktop"></i> Monitoring</div>
+                    <i class="fas fa-chevron-down text-[10px]"></i>
+                </a>
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-list"></i> Pairing Management</div>
+                    <i class="fas fa-chevron-down text-[10px]"></i>
+                </a>
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-sync-alt"></i> Transaction Reversal</div>
+                    <i class="fas fa-chevron-down text-[10px]"></i>
+                </a>
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-arrow-trend-up"></i> Operations</div>
+                    <i class="fas fa-chevron-down text-[10px]"></i>
+                </a>
+                <a href="#"
+                    class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-slate-600 text-sm">
+                    <div class="flex items-center gap-3"><i class="fas fa-chart-bar"></i> Reports</div>
+                    <i class="far fa-eye text-xs"></i>
+                </a>
+            </nav>
+
+            <div class="p-4 mt-auto border-t border-slate-100 text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-6 h-6 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold">
+                        V</div>
+                    <span>ekamanda<br>OPCENTER</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col min-w-0">
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 lg:px-8">
+                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                    <span class="font-medium text-slate-800">Data Asset Management</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-slate-400 hover:text-slate-600"><i class="fas fa-search"></i></button>
+                    <button class="p-2 text-slate-400 hover:text-slate-600"><i class="fas fa-bell"></i></button>
+                    <div class="w-8 h-8 rounded-full bg-slate-200"></div>
+                </div>
+            </header>
+
+            <div class="p-4 lg:p-8 max-w-7xl mx-auto w-full">
+                <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Dashboard</h2>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">All data for the system
+                        </p>
+                        <div class="mt-2">
+                            <p class="text-[10px] text-slate-400 italic">Starts Date: Jan 7, 2026</p>
+                            <p class="text-[10px] text-slate-400 italic">Last Updated: Jan 7, 2026 13:00:59</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center text-slate-400 text-[11px] bg-white border border-slate-200 px-3 py-1.5 rounded shadow-sm self-start">
+                        <i class="fas fa-sync-alt mr-2 text-[10px]"></i>
+                        <span>Refresh Data</span>
+                        <span class="ml-4 border-l pl-4 font-medium">Loaded: 13:14:53</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="stat-card bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">IMSI Cards</span>
+                            <div class="p-2 bg-pink-50 text-pink-500 rounded-lg text-xs"><i class="fas fa-sd-card"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-800">40,892,379</div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <div class="progress-bg flex-1">
+                                <div class="progress-fill bg-pink-500" style="width: 14%;"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">14.036%</span>
+                        </div>
+                        <div class="text-[10px] text-green-500 font-medium mt-2">5,739,608 Active</div>
+                    </div>
+
+                    <div class="stat-card bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">MSISDN</span>
+                            <div class="p-2 bg-emerald-50 text-emerald-500 rounded-lg text-xs"><i
+                                    class="fas fa-mobile-alt"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-800">7,000,000</div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <div class="progress-bg flex-1">
+                                <div class="progress-fill bg-emerald-500" style="width: 82%;"></div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">82.245%</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 font-medium mt-2">865,779 Free</div>
+                    </div>
+
+                    <div class="stat-card bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Requests</span>
+                            <div class="p-2 bg-purple-50 text-purple-600 rounded-lg text-xs"><i
+                                    class="fas fa-file-invoice"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-800">373</div>
+                        <div class="text-[10px] text-amber-500 font-medium mt-1">0 Pending</div>
+                    </div>
+
+                    <div class="stat-card bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Provisioned in HLR</span>
+                            <div class="p-2 bg-blue-50 text-blue-500 rounded-lg text-xs"><i
+                                    class="fas fa-layer-group"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-800">5,739,608</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="flex border-b border-slate-100 overflow-x-auto scrollbar-hide">
+                        <button
+                            class="px-6 py-4 text-sm font-semibold text-red-600 border-b-2 border-red-600 whitespace-nowrap">
+                            <i class="fas fa-chart-line mr-2"></i> Overview
+                        </button>
+                        <button
+                            class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                            <i class="fas fa-info-circle mr-2"></i> IMSI Details
+                        </button>
+                        <button
+                            class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                            <i class="fas fa-mobile-alt mr-2"></i> MSISDN Details
+                        </button>
+                        <button
+                            class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                            <i class="fas fa-file-alt mr-2"></i> Requests
+                        </button>
+                        <button
+                            class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                            <i class="fas fa-layer-group mr-2"></i> Pairings
+                        </button>
+                        <button
+                            class="px-6 py-4 text-sm font-medium text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                            <i class="fas fa-database mr-2"></i> Raw JSON
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-6">
+                            <i class="fas fa-chart-pie text-slate-400"></i>
+                            <h3 class="font-bold text-slate-700">Overview Statistics</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-12">
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total IMSI Cards</p>
+                                    <p class="text-xl font-bold text-slate-800">40,892,379</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">IMSI Utilization Rate
+                                    </p>
+                                    <p class="text-xl font-bold text-slate-800">14.03637%</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Paired MSISDNs</p>
+                                    <p class="text-xl font-bold text-slate-800">2</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Pending Requests</p>
+                                    <p class="text-xl font-bold text-slate-800">0</p>
+                                </div>
+                            </div>
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Active IMSI Cards</p>
+                                    <p class="text-xl font-bold text-slate-800">5,739,608</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total MSISDNs</p>
+                                    <p class="text-xl font-bold text-slate-800">7,000,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">MSISDN Utilization
+                                        Rate</p>
+                                    <p class="text-xl font-bold text-slate-800">82.244771%</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Active Pairings</p>
+                                    <p class="text-xl font-bold text-slate-800">5,739,908</p>
+                                </div>
+                            </div>
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Available IMSI Cards
+                                    </p>
+                                    <p class="text-xl font-bold text-slate-800">35,150,364</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Free MSISDNs</p>
+                                    <p class="text-xl font-bold text-slate-800">865,779</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total Requests</p>
+                                    <p class="text-xl font-bold text-slate-800">373</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Active Suppliers</p>
+                                    <p class="text-xl font-bold text-slate-800">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
